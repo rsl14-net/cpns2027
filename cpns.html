@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LulusASN 2027 — Platform Tryout CAT SKD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.96); opacity: 0.6; }
+      60% { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.3s ease-out forwards; }
+    .animate-pop { animation: popIn 0.25s ease-out forwards; }
+    .animate-shake { animation: shakeX 0.35s ease-in-out; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================
+       VIEW 1: LANDING PAGE
+  ========================================================== -->
+  <div id="landingView" class="min-h-screen flex flex-col bg-slate-50">
+    <!-- Navbar -->
+    <header class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#0B2559] text-white flex items-center justify-center font-bold shadow-sm">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="font-extrabold text-lg text-[#0B2559] tracking-tight">LulusASN <span class="text-blue-600">2027</span></span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="openLoginModal()" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition">
+            Login Peserta
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="flex-1">
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-6 animate-fade-up">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-100">
+            <i class="fa-solid fa-shield-halved"></i> Standar Simulasi CAT BKN 2027
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
+            Taklukkan Seleksi SKD <span class="text-blue-600">CPNS 2027</span> dengan Lebih Percaya Diri
+          </h1>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Latihan terstruktur dengan <strong>110 soal standar nasional</strong> (30 TWK, 35 TIU, 45 TKP), timer otomatis 100 menit, serta pembahasan instan langsung di setiap soal.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="openLoginModal()" class="px-6 py-3.5 rounded-2xl bg-[#0B2559] hover:bg-blue-900 text-white font-semibold shadow-lg shadow-blue-900/15 transition flex items-center gap-2">
+              Mulai Simulasi Sekarang <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <a href="#keunggulan" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-700 font-semibold border border-slate-200 transition">
+              Lihat Fitur
+            </a>
+          </div>
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200">
+            <div>
+              <div class="text-2xl font-extrabold text-[#0B2559]">1.200+</div>
+              <div class="text-xs text-slate-500">Bank Soal Terukur</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-[#0B2559]">110</div>
+              <div class="text-xs text-slate-500">Soal / Sesi Ujian</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-[#0B2559]">100 Menit</div>
+              <div class="text-xs text-slate-500">Timer Global SKD</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-br from-[#0B2559] to-blue-600 aspect-[4/3]">
+            <!-- Slide 1 -->
+            <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-100 bg-gradient-to-br from-[#0B2559] via-[#12387d] to-blue-600 flex flex-col justify-between p-5 sm:p-6">
+              <div class="flex items-center justify-between text-white/90">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 backdrop-blur text-[11px] font-semibold">
+                  <i class="fa-solid fa-user-tie"></i> Calon ASN 2027
+                </span>
+                <span class="text-[11px] font-medium text-blue-100">Simulasi CAT Online</span>
+              </div>
+
+              <div class="flex items-center justify-center gap-3 sm:gap-5 my-auto">
+                <div class="hidden sm:flex flex-col items-center flex-shrink-0">
+                  <div class="w-16 h-16 rounded-full bg-amber-100 border-4 border-white shadow-lg flex items-center justify-center text-[#0B2559] text-2xl">
+                    <i class="fa-solid fa-user-tie"></i>
+                  </div>
+                  <div class="w-20 h-16 -mt-2 rounded-t-3xl bg-white border-t-4 border-blue-500 shadow flex flex-col items-center justify-center">
+                    <div class="w-8 h-1 rounded-full bg-[#0B2559] mb-1"></div>
+                    <span class="text-[9px] font-extrabold text-[#0B2559] tracking-wider">ASN</span>
+                  </div>
+                </div>
+
+                <div class="w-full max-w-[300px] sm:max-w-[340px]">
+                  <div class="bg-slate-900 rounded-t-2xl p-2 border border-slate-700 shadow-2xl">
+                    <div class="bg-slate-50 rounded-xl overflow-hidden">
+                      <div class="bg-[#0B2559] text-white px-3 py-1.5 flex items-center justify-between">
+                        <div class="flex items-center gap-1.5">
+                          <i class="fa-solid fa-graduation-cap text-blue-300 text-[10px]"></i>
+                          <span class="text-[10px] font-extrabold tracking-tight">LulusASN 2027</span>
+                        </div>
+                        <span class="text-[9px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-bold">100:00</span>
+                      </div>
+                      <div class="p-2.5 space-y-2">
+                        <div class="grid grid-cols-3 gap-1.5 text-center">
+                          <div class="bg-blue-50 border border-blue-100 rounded-lg py-1.5">
+                            <div class="text-[9px] text-blue-600 font-bold">TWK</div>
+                            <div class="text-[11px] font-extrabold text-slate-800">30</div>
+                          </div>
+                          <div class="bg-emerald-50 border border-emerald-100 rounded-lg py-1.5">
+                            <div class="text-[9px] text-emerald-600 font-bold">TIU</div>
+                            <div class="text-[11px] font-extrabold text-slate-800">35</div>
+                          </div>
+                          <div class="bg-purple-50 border border-purple-100 rounded-lg py-1.5">
+                            <div class="text-[9px] text-purple-600 font-bold">TKP</div>
+                            <div class="text-[11px] font-extrabold text-slate-800">45</div>
+                          </div>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-lg p-2 space-y-1.5">
+                          <div class="h-1.5 w-3/4 bg-slate-200 rounded-full"></div>
+                          <div class="h-1.5 w-1/2 bg-slate-200 rounded-full"></div>
+                          <div class="flex items-center gap-1.5 pt-1">
+                            <span class="px-1.5 py-0.5 rounded bg-emerald-500 text-white text-[8px] font-bold">A</span>
+                            <span class="h-1.5 flex-1 bg-emerald-100 rounded-full"></span>
+                            <span class="text-[8px] font-bold text-emerald-600">+5</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="h-2.5 bg-slate-300 rounded-b-xl mx-auto w-[108%] -ml-[4%] shadow-md border-t border-slate-400"></div>
+                </div>
+              </div>
+              <div class="h-12"></div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none bg-gradient-to-br from-[#0B2559] to-indigo-700">
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80"
+                alt="Pejuang CPNS Indonesia sedang belajar"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'"
+              />
+              <div class="absolute top-4 left-4">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B2559]/75 backdrop-blur text-white text-[11px] font-semibold">
+                  <i class="fa-solid fa-book-open"></i> Fokus Belajar SKD
+                </span>
+              </div>
+            </div>
+
+            <!-- Overlay Passing Grade + Dots -->
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B2559]/80 via-transparent to-transparent flex flex-col gap-3 p-5 sm:p-6 pointer-events-none">
+              <div class="flex justify-center gap-2 pointer-events-auto">
+                <button onclick="setHeroSlide(0)" aria-label="Slide 1" class="hero-dot w-6 h-1.5 rounded-full bg-white transition-all"></button>
+                <button onclick="setHeroSlide(1)" aria-label="Slide 2" class="hero-dot w-1.5 h-1.5 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+              </div>
+              <div class="bg-white/95 backdrop-blur rounded-2xl p-3.5 sm:p-4 shadow-lg w-full flex items-center justify-between pointer-events-auto">
+                <div>
+                  <div class="text-[11px] sm:text-xs font-semibold text-blue-600 uppercase tracking-wider">Passing Grade Resmi</div>
+                  <div class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">TWK ≥ 65 &bull; TIU ≥ 80 &bull; TKP ≥ 166</div>
+                </div>
+                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                  <i class="fa-solid fa-check-double"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="keunggulan" class="bg-white border-t border-slate-200 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Dirancang Khusus untuk Efisiensi Belajar</h2>
+            <p class="text-slate-500 mt-2 text-sm sm:text-base">Nyaman diakses melalui laptop maupun smartphone dengan tampilan bersih dan fokus.</p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="p-6 rounded-2xl bg-blue-50/70 border border-blue-100">
+              <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-4">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 mb-1">Pembahasan Instan</h3>
+              <p class="text-sm text-slate-600">Begitu memilih jawaban, kunci benar/salah, poin, dan pembahasan langsung tampil di bawah opsi.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+              <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-4">
+                <i class="fa-solid fa-shuffle"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 mb-1">Paket Soal Selalu Bervariasi</h3>
+              <p class="text-sm text-slate-600">Setiap sesi baru mengacak soal dari bank TWK, TIU, dan TKP agar melatih pemahaman, bukan hafalan.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-purple-50/70 border border-purple-100">
+              <div class="w-11 h-11 rounded-xl bg-purple-600 text-white flex items-center justify-center mb-4">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 mb-1">Ramah Smartphone</h3>
+              <p class="text-sm text-slate-600">Dilengkapi bottom navigation bar dan drawer nomor soal yang praktis saat belajar dari HP.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-[#0B2559] text-blue-100 py-6 text-center text-xs">
+      &copy; 2027 LulusASN — Platform Simulasi CAT CPNS. Hak cipta dilindungi.
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       MODAL LOGIN (TANPA PASSWORD — WHITELIST ONLY)
+  ========================================================== -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl animate-pop relative">
+      <button onclick="closeLoginModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-2xl bg-[#0B2559] text-white flex items-center justify-center text-lg">
+          <i class="fa-solid fa-user-lock"></i>
+        </div>
+        <div>
+          <h3 class="font-extrabold text-xl text-slate-900">Login Peserta</h3>
+          <p class="text-xs text-slate-500">Masukkan Email atau Nomor HP terdaftar</p>
+        </div>
+      </div>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Email atau Nomor HP</label>
+          <input
+            id="loginInput"
+            type="text"
+            required
+            placeholder="contoh: 081234567890 atau nama@email.com"
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm"
+          />
+        </div>
+        <div id="loginError" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-3"></div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition">
+          Masuk ke Kelas
+        </button>
+      </form>
+      <p class="mt-4 text-[11px] text-slate-400 text-center">
+        Demo Admin: <span class="font-semibold text-slate-600">admin@cpns2027.id</span> / <span class="font-semibold text-slate-600">081234567890</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: LMS DASHBOARD & CAT APP
+  ========================================================== -->
+  <div id="appView" class="hidden min-h-screen flex bg-slate-50">
+
+    <!-- SIDEBAR (DESKTOP) -->
+    <aside class="hidden lg:flex flex-col w-64 bg-[#0B2559] text-white fixed inset-y-0 left-0 z-30">
+      <div class="h-16 px-6 flex items-center gap-2.5 border-b border-white/10">
+        <div class="w-8 h-8 rounded-lg bg-blue-500 flex items-center justify-center">
+          <i class="fa-solid fa-graduation-cap text-sm"></i>
+        </div>
+        <span class="font-extrabold tracking-tight">LulusASN 2027</span>
+      </div>
+
+      <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+        <button onclick="switchSection('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+          <i class="fa-solid fa-house w-5"></i> Dashboard
+        </button>
+        <div class="pt-3 pb-1 px-4 text-[10px] font-bold uppercase tracking-widest text-blue-300/70">Subtes SKD</div>
+        <button onclick="openSubtest('TWK')" data-nav="TWK" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-landmark w-5"></i> TWK</span>
+          <span id="navCountTWK" class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 tabular-nums">0/30</span>
+        </button>
+        <button onclick="openSubtest('TIU')" data-nav="TIU" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-brain w-5"></i> TIU</span>
+          <span id="navCountTIU" class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 tabular-nums">0/35</span>
+        </button>
+        <button onclick="openSubtest('TKP')" data-nav="TKP" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-users w-5"></i> TKP</span>
+          <span id="navCountTKP" class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 tabular-nums">0/45</span>
+        </button>
+        <div id="adminNavWrap" class="hidden pt-3">
+          <div class="pb-1 px-4 text-[10px] font-bold uppercase tracking-widest text-blue-300/70">Admin</div>
+          <button onclick="switchSection('admin')" data-nav="admin" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+            <i class="fa-solid fa-user-plus w-5"></i> Kelola Peserta
+          </button>
+        </div>
+      </nav>
+
+      <div class="p-4 border-t border-white/10 space-y-3">
+        <div class="px-3 py-2 rounded-xl bg-white/10 text-xs">
+          <div class="text-blue-200 text-[10px]">Peserta Aktif</div>
+          <div id="sidebarUserLabel" class="font-semibold truncate">-</div>
+        </div>
+        <button onclick="logout()" class="w-full py-2 rounded-xl bg-white/10 hover:bg-rose-600/80 text-xs font-semibold transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-right-from-bracket"></i> Keluar
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-h-screen pb-20 lg:pb-0">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="lg:hidden w-8 h-8 rounded-lg bg-[#0B2559] text-white flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-graduation-cap text-xs"></i>
+          </div>
+          <div class="truncate">
+            <h2 id="headerTitle" class="font-extrabold text-slate-900 text-sm sm:text-base truncate">Dashboard Tryout</h2>
+            <p id="headerSubtitle" class="text-[11px] text-slate-500 truncate">Simulasi CAT SKD CPNS 2027</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+          <div id="syncBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Lokal
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold tabular-nums flex items-center gap-2">
+            <i class="fa-regular fa-clock text-amber-400"></i>
+            <span id="globalTimer">100:00</span>
+          </div>
+          <button onclick="finishExam()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+            <i class="fa-solid fa-flag-checkered"></i> Selesai
+          </button>
+        </div>
+      </header>
+
+      <!-- SECTION: DASHBOARD -->
+      <main id="sectionDashboard" class="p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+        <div class="bg-gradient-to-r from-[#0B2559] to-blue-600 rounded-3xl p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+          <div>
+            <p class="text-blue-200 text-xs font-semibold uppercase tracking-wider">Selamat Datang</p>
+            <h3 id="welcomeUser" class="text-xl sm:text-2xl font-extrabold mt-1">Peserta CPNS 2027</h3>
+            <p class="text-blue-100 text-xs sm:text-sm mt-1">Total 110 soal standar CAT dengan waktu 100 menit.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openSubtest('TWK')" class="px-4 py-2.5 rounded-xl bg-white text-[#0B2559] font-bold text-xs sm:text-sm shadow hover:bg-blue-50 transition">
+              Mulai Ujian
+            </button>
+            <button onclick="resetExamSession()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/20 transition">
+              <i class="fa-solid fa-rotate mr-1"></i> Ulangi Tryout
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl p-4 sm:p-5 bg-blue-50 border border-blue-100">
+            <div class="text-xs font-semibold text-blue-700">Total Terjawab</div>
+            <div id="kpiAnswered" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">0/110</div>
+          </div>
+          <div class="rounded-2xl p-4 sm:p-5 bg-emerald-50 border border-emerald-100">
+            <div class="text-xs font-semibold text-emerald-700">Skor TWK (PG 65)</div>
+            <div id="kpiTWK" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">0</div>
+          </div>
+          <div class="rounded-2xl p-4 sm:p-5 bg-amber-50 border border-amber-100">
+            <div class="text-xs font-semibold text-amber-700">Skor TIU (PG 80)</div>
+            <div id="kpiTIU" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">0</div>
+          </div>
+          <div class="rounded-2xl p-4 sm:p-5 bg-purple-50 border border-purple-100">
+            <div class="text-xs font-semibold text-purple-700">Skor TKP (PG 166)</div>
+            <div id="kpiTKP" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">0</div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <div onclick="openSubtest('TWK')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 hover:border-blue-400 hover:shadow-md transition">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                <i class="fa-solid fa-landmark"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-500">30 Soal</span>
+            </div>
+            <h4 class="font-extrabold text-slate-900">TWK</h4>
+            <p class="text-xs text-slate-500 mt-1">Tes Wawasan Kebangsaan &bull; Benar +5, Salah 0</p>
+          </div>
+          <div onclick="openSubtest('TIU')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 hover:border-emerald-400 hover:shadow-md transition">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-500">35 Soal</span>
+            </div>
+            <h4 class="font-extrabold text-slate-900">TIU</h4>
+            <p class="text-xs text-slate-500 mt-1">Tes Intelegensia Umum &bull; Benar +5, Salah 0</p>
+          </div>
+          <div onclick="openSubtest('TKP')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 hover:border-purple-400 hover:shadow-md transition">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-500">45 Soal</span>
+            </div>
+            <h4 class="font-extrabold text-slate-900">TKP</h4>
+            <p class="text-xs text-slate-500 mt-1">Tes Karakteristik Pribadi &bull; Bobot 1 s.d. 5</p>
+          </div>
+        </div>
+      </main>
+
+      <!-- SECTION: EXAM -->
+      <main id="sectionExam" class="hidden p-4 sm:p-6 max-w-6xl w-full mx-auto">
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span id="examSubtestBadge" class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">TWK</span>
+                <span id="examQuestionCounter" class="text-xs sm:text-sm font-semibold text-slate-500 tabular-nums">Soal 1 / 30</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="openNumberDrawer()" class="lg:hidden px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold flex items-center gap-1.5">
+                  <i class="fa-solid fa-table-cells"></i> Nomor
+                </button>
+                <button id="flagBtn" onclick="toggleFlag()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:border-amber-300 transition flex items-center gap-1.5">
+                  <i class="fa-regular fa-flag"></i> Ragu
+                </button>
+              </div>
+            </div>
+
+            <div id="questionText" class="text-slate-800 text-sm sm:text-base leading-relaxed font-medium"></div>
+            <div id="optionsContainer" class="space-y-3"></div>
+            <div id="explanationBox" class="hidden rounded-2xl p-4 sm:p-5 border text-sm leading-relaxed animate-fade-up"></div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100 gap-3">
+              <button onclick="prevQuestion()" id="prevBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-slate-700 transition">
+                <i class="fa-solid fa-chevron-left mr-1"></i> Sebelumnya
+              </button>
+              <button onclick="nextQuestion()" id="nextBtn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+                Selanjutnya <i class="fa-solid fa-chevron-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <aside class="hidden lg:block lg:col-span-4 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm sticky top-24">
+            <div class="flex items-center justify-end mb-3">
+              <span id="desktopGridCounter" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 tabular-nums">1/30</span>
+            </div>
+            <div id="questionGrid" class="grid grid-cols-5 gap-2.5 max-h-[55vh] overflow-y-auto p-2"></div>
+            <div class="grid grid-cols-2 gap-2 text-[10px] text-slate-500 pt-4 mt-2 border-t border-slate-100">
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>Benar</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>Salah</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span>Ragu</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border border-slate-300 inline-block"></span>Kosong</div>
+            </div>
+            <button onclick="finishExam()" class="mt-4 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+              Selesai & Lihat Nilai
+            </button>
+          </aside>
+        </div>
+      </main>
+
+      <!-- SECTION: ADMIN WHITELIST -->
+      <main id="sectionAdmin" class="hidden p-4 sm:p-6 max-w-5xl w-full mx-auto space-y-6">
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg">Kelola Peserta Terdaftar</h3>
+              <p class="text-xs text-slate-500">Tambahkan email/nomor HP secara manual atau generate batch otomatis.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="generateBatchUsers(5)" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Generate 5 Akun
+              </button>
+              <button onclick="copyWhitelist()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                <i class="fa-regular fa-copy mr-1"></i> Salin Daftar
+              </button>
+            </div>
+          </div>
+
+          <form onsubmit="addWhitelistManual(event)" class="flex flex-col sm:flex-row gap-2">
+            <input id="adminInputId" type="text" placeholder="Nomor HP atau Email peserta baru..." required class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0B2559] hover:bg-blue-900 text-white text-xs font-bold transition">
+              + Tambah Peserta
+            </button>
+          </form>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600 uppercase">
+                <tr>
+                  <th class="px-4 py-3">ID Peserta (Email / HP)</th>
+                  <th class="px-4 py-3">Peran</th>
+                  <th class="px-4 py-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="whitelistTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- SECTION: RESULT -->
+      <main id="sectionResult" class="hidden p-4 sm:p-6 max-w-4xl w-full mx-auto">
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm text-center space-y-6 animate-pop">
+          <div id="resultIcon" class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-3xl"></div>
+          <div>
+            <h3 id="resultHeading" class="text-2xl font-extrabold text-slate-900">Ringkasan Hasil SKD</h3>
+            <p id="resultSub" class="text-sm text-slate-500 mt-1">Akumulasi nilai berdasarkan passing grade resmi CPNS 2027</p>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-4 text-left">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500">TWK (PG ≥ 65)</div>
+              <div id="resTWK" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">0</div>
+              <div id="resTWKBadge" class="text-xs font-bold mt-1"></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500">TIU (PG ≥ 80)</div>
+              <div id="resTIU" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">0</div>
+              <div id="resTIUBadge" class="text-xs font-bold mt-1"></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500">TKP (PG ≥ 166)</div>
+              <div id="resTKP" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">0</div>
+              <div id="resTKPBadge" class="text-xs font-bold mt-1"></div>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl bg-blue-50 border border-blue-100">
+            <div class="text-xs font-bold text-blue-700 uppercase">Total Skor SKD</div>
+            <div id="resTotal" class="text-4xl font-extrabold text-[#0B2559] mt-1 tabular-nums">0</div>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="resetExamSession()" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow transition">
+              Ulangi Tryout (Acak Paket Baru)
+            </button>
+            <button onclick="switchSection('dashboard')" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+              Kembali ke Dashboard
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 flex justify-around py-2 px-2">
+      <button onclick="switchSection('dashboard')" class="flex flex-col items-center text-[10px] font-semibold text-slate-600 gap-1 px-2">
+        <i class="fa-solid fa-house text-base"></i> Home
+      </button>
+      <button onclick="openSubtest('TWK')" class="flex flex-col items-center text-[10px] font-semibold text-slate-600 gap-1 px-2">
+        <i class="fa-solid fa-landmark text-base"></i> TWK
+      </button>
+      <button onclick="openSubtest('TIU')" class="flex flex-col items-center text-[10px] font-semibold text-slate-600 gap-1 px-2">
+        <i class="fa-solid fa-brain text-base"></i> TIU
+      </button>
+      <button onclick="openSubtest('TKP')" class="flex flex-col items-center text-[10px] font-semibold text-slate-600 gap-1 px-2">
+        <i class="fa-solid fa-users text-base"></i> TKP
+      </button>
+      <button onclick="finishExam()" class="flex flex-col items-center text-[10px] font-semibold text-emerald-600 gap-1 px-2">
+        <i class="fa-solid fa-flag-checkered text-base"></i> Selesai
+      </button>
+    </nav>
+  </div>
+
+  <!-- MOBILE SLIDE-UP NUMBER DRAWER -->
+  <div id="numberDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end lg:hidden">
+    <div class="bg-white w-full rounded-t-3xl p-5 max-h-[75vh] flex flex-col">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h4 class="font-extrabold text-slate-900 text-base">Daftar Nomor Soal</h4>
+          <p id="drawerSubtestLabel" class="text-xs text-slate-500">Subtes Aktif</p>
+        </div>
+        <button id="closeNumberDrawerBtn" onclick="closeNumberDrawer()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="mobileQuestionGrid" class="grid grid-cols-5 sm:grid-cols-6 gap-2.5 overflow-y-auto px-2.5 py-2 pb-4"></div>
+      <div class="grid grid-cols-2 gap-2 text-[10px] text-slate-500 pt-3 border-t border-slate-100">
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>Benar</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>Salah</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span>Ragu</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border border-slate-300 inline-block"></span>Kosong</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. STATE, SAFE SESSION (LOKAL + HASH + FIREBASE) & WHITELIST
+    // =========================================================
+    const DEFAULT_WHITELIST = ['admin@cpns2027.id', '081234567890', 'peserta1@gmail.com'];
+    const ADMIN_IDS = ['admin@cpns2027.id', '081234567890'];
+
+    function saveSessionUser(val) {
+      try { localStorage.setItem('cpns2027_user', val); } catch (e) {}
+      try { sessionStorage.setItem('cpns2027_user', val); } catch (e) {}
+      try { window.name = 'CPNS_USER:' + val; } catch (e) {}
+      try { window.location.hash = 'u=' + encodeURIComponent(val); } catch (e) {}
+    }
+
+    function loadSessionUser() {
+      try {
+        if (window.location.hash && window.location.hash.includes('u=')) {
+          const m = window.location.hash.match(/u=([^&]+)/);
+          if (m && m[1]) return decodeURIComponent(m[1]);
+        }
+      } catch (e) {}
+      try {
+        const ls = localStorage.getItem('cpns2027_user');
+        if (ls) return ls;
+      } catch (e) {}
+      try {
+        const ss = sessionStorage.getItem('cpns2027_user');
+        if (ss) return ss;
+      } catch (e) {}
+      try {
+        if (window.name && window.name.startsWith('CPNS_USER:')) {
+          return window.name.replace('CPNS_USER:', '');
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function clearSessionUser() {
+      try { localStorage.removeItem('cpns2027_user'); } catch (e) {}
+      try { sessionStorage.removeItem('cpns2027_user'); } catch (e) {}
+      try {
+        if (window.name && window.name.startsWith('CPNS_USER:')) window.name = '';
+      } catch (e) {}
+      try {
+        if (window.location.hash) window.location.hash = '';
+      } catch (e) {}
+    }
+
+    function loadLocalWhitelist() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem('cpns2027_whitelist') || 'null');
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      } catch (e) {}
+      return [...DEFAULT_WHITELIST];
+    }
+
+    let whitelist = loadLocalWhitelist();
+    let currentUser = loadSessionUser();
+    let activeSubtest = 'TWK';
+    let activeIndex = 0;
+    let timerSeconds = 100 * 60;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    let examData = { TWK: [], TIU: [], TKP: [] };
+    let answers = { TWK: {}, TIU: {}, TKP: {} };
+    let flags = { TWK: {}, TIU: {}, TKP: {} };
+    let progressSaveTimer = null;
+
+    window.updateSyncBadge = function (status) {
+      const el = document.getElementById('syncBadge');
+      if (!el) return;
+      if (status === 'online') {
+        el.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold border border-emerald-200';
+        el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Cloud Sync';
+      } else if (status === 'saving') {
+        el.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[10px] font-semibold border border-blue-200';
+        el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span> Menyimpan...';
+      } else {
+        el.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-semibold';
+        el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Lokal';
+      }
+    };
+    const updateSyncBadge = window.updateSyncBadge;
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      const colors =
+        type === 'success'
+          ? 'bg-emerald-600 text-white'
+          : type === 'error'
+          ? 'bg-rose-600 text-white'
+          : 'bg-slate-900 text-white';
+      el.className = `${colors} px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold animate-fade-up`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 2400);
+    }
+
+    function saveWhitelist() {
+      try { localStorage.setItem('cpns2027_whitelist', JSON.stringify(whitelist)); } catch (e) {}
+      if (window.__cloudSaveWhitelist) window.__cloudSaveWhitelist(whitelist);
+    }
+
+    function scheduleSaveProgress() {
+      if (!currentUser) return;
+      const payload = {
+        examData: JSON.stringify(examData),
+        answers: JSON.stringify(answers),
+        flags: JSON.stringify(flags),
+        timerSeconds,
+        activeSubtest,
+        activeIndex,
+        updatedAt: Date.now()
+      };
+      if (window.__cloudSaveProgress) {
+        if (progressSaveTimer) clearTimeout(progressSaveTimer);
+        updateSyncBadge('saving');
+        progressSaveTimer = setTimeout(() => {
+          window.__cloudSaveProgress(currentUser, payload);
+        }, 400);
+      }
+    }
+
+    // =========================================================
+    // 2. QUESTION GENERATORS (SHUFFLED 30 TWK, 35 TIU, 45 TKP)
+    // =========================================================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickUniqueQuestions(bank, count, historyKey) {
+      let seen = [];
+      try {
+        seen = JSON.parse(localStorage.getItem(historyKey) || '[]');
+      } catch (e) {
+        seen = [];
+      }
+
+      const unseen = bank.filter((_, idx) => !seen.includes(idx));
+      const poolIndices = unseen.length >= count
+        ? shuffle(bank.map((_, i) => i).filter(i => !seen.includes(i)))
+        : shuffle(bank.map((_, i) => i));
+
+      const selected = [];
+      const newlySeen = unseen.length >= count ? [...seen] : [];
+
+      for (let i = 0; i < count; i++) {
+        const bankIdx = poolIndices[i % poolIndices.length];
+        if (!newlySeen.includes(bankIdx)) newlySeen.push(bankIdx);
+        const base = bank[bankIdx];
+        selected.push({
+          q: base.q,
+          opts: shuffle(base.opts.map(o => ({ text: o.t, score: o.s }))),
+          exp: base.exp
+        });
+      }
+
+      try {
+        localStorage.setItem(historyKey, JSON.stringify(newlySeen.slice(-Math.max(bank.length, count))));
+      } catch (e) {}
+
+      return shuffle(selected);
+    }
+
+    const TWK_BANK = [
+      {
+        q: 'Pasal dalam UUD 1945 yang menegaskan bahwa negara Indonesia adalah negara hukum adalah...',
+        opts: [
+          { t: 'Pasal 1 ayat (3)', s: 5 },
+          { t: 'Pasal 1 ayat (1)', s: 0 },
+          { t: 'Pasal 1 ayat (2)', s: 0 },
+          { t: 'Pasal 2 ayat (1)', s: 0 },
+          { t: 'Pasal 4 ayat (1)', s: 0 }
+        ],
+        exp: 'Pasal 1 ayat (3) UUD 1945 hasil amandemen ketiga menyatakan: "Negara Indonesia adalah negara hukum."'
+      },
+      {
+        q: 'Lembaga negara yang berwenang menguji undang-undang terhadap Undang-Undang Dasar 1945 adalah...',
+        opts: [
+          { t: 'Mahkamah Konstitusi (MK)', s: 5 },
+          { t: 'Mahkamah Agung (MA)', s: 0 },
+          { t: 'Komisi Yudisial (KY)', s: 0 },
+          { t: 'Dewan Perwakilan Rakyat (DPR)', s: 0 },
+          { t: 'Majelis Permusyawaratan Rakyat (MPR)', s: 0 }
+        ],
+        exp: 'Sesuai Pasal 24C ayat (1) UUD 1945, MK berwenang menguji UU terhadap UUD 1945.'
+      },
+      {
+        q: 'Semboyan Bhinneka Tunggal Ika yang menjadi pemersatu bangsa Indonesia diambil dari kitab...',
+        opts: [
+          { t: 'Sutasoma', s: 5 },
+          { t: 'Negarakertagama', s: 0 },
+          { t: 'Pararaton', s: 0 },
+          { t: 'Arjunawiwaha', s: 0 },
+          { t: 'Bharatayuddha', s: 0 }
+        ],
+        exp: 'Kitab Sutasoma karangan Mpu Tantular memuat frasa "Bhinneka Tunggal Ika Tan Hana Dharma Mangrwa".'
+      },
+      {
+        q: 'Sikap rela berkorban untuk kepentingan bangsa dan negara di atas kepentingan pribadi maupun golongan merupakan pengamalan Pancasila sila ke...',
+        opts: [
+          { t: 'Sila ke-3 (Persatuan Indonesia)', s: 5 },
+          { t: 'Sila ke-1 (Ketuhanan Yang Maha Esa)', s: 0 },
+          { t: 'Sila ke-2 (Kemanusiaan yang Adil dan Beradab)', s: 0 },
+          { t: 'Sila ke-4 (Kerakyatan)', s: 0 },
+          { t: 'Sila ke-5 (Keadilan Sosial)', s: 0 }
+        ],
+        exp: 'Rela berkorban demi bangsa dan negara merupakan butir pengamalan sila ke-3 Pancasila.'
+      },
+      {
+        q: 'Peristiwa Sumpah Pemuda yang menjadi tonggak persatuan bangsa Indonesia terjadi pada tanggal...',
+        opts: [
+          { t: '28 Oktober 1928', s: 5 },
+          { t: '20 Mei 1908', s: 0 },
+          { t: '17 Agustus 1945', s: 0 },
+          { t: '1 Juni 1945', s: 0 },
+          { t: '10 November 1945', s: 0 }
+        ],
+        exp: 'Sumpah Pemuda diikrarkan pada Kongres Pemuda II tanggal 28 Oktober 1928.'
+      }
+    ];
+
+    const TKP_BANK = [
+      {
+        q: 'Saat jam istirahat, seorang warga datang dengan kebingungan menanyakan prosedur layanan yang sebenarnya bukan bagian tugas Anda. Sikap terbaik Anda adalah...',
+        opts: [
+          { t: 'Mengantarkan atau mengarahkan dengan ramah ke loket yang tepat sambil menjelaskan singkat', s: 5 },
+          { t: 'Memberi tahu letak loketnya saja secara singkat', s: 4 },
+          { t: 'Meminta warga menunggu petugas terkait selesai istirahat', s: 3 },
+          { t: 'Menyarankan warga membaca papan informasi di lobi', s: 2 },
+          { t: 'Mengatakan itu bukan tugas saya dan melanjutkan istirahat', s: 1 }
+        ],
+        exp: 'Nilai maksimal (5) menunjukkan orientasi pelayanan publik yang proaktif, ramah, dan solutif.'
+      },
+      {
+        q: 'Atasan meminta Anda menggunakan aplikasi digital baru untuk pelaporan kerja, padahal Anda belum terbiasa menggunakannya. Apa yang Anda lakukan?',
+        opts: [
+          { t: 'Mempelajari panduan, berlatih mandiri, dan segera menggunakannya dengan baik', s: 5 },
+          { t: 'Meminta bantuan rekan sambil ikut mencatat langkah-langkahnya', s: 4 },
+          { t: 'Tetap menggunakan cara lama sambil menunggu pelatihan resmi', s: 3 },
+          { t: 'Meminta rekan lain mengerjakan bagian digitalnya', s: 2 },
+          { t: 'Menolak karena merasa cara lama sudah cukup efektif', s: 1 }
+        ],
+        exp: 'Aspek Teknologi Informasi & Komunikasi (TIK) menilai kemauan adaptasi cepat dan belajar mandiri.'
+      },
+      {
+        q: 'Dalam tim lintas suku dan latar belakang, terjadi perbedaan pendapat yang membuat diskusi memanas. Tindakan Anda adalah...',
+        opts: [
+          { t: 'Menengahi dengan tenang dan mengajak fokus pada tujuan bersama tim', s: 5 },
+          { t: 'Mendengarkan kedua belah pihak secara bergantian', s: 4 },
+          { t: 'Mengusulkan voting cepat agar rapat segera selesai', s: 3 },
+          { t: 'Diam saja agar tidak memperkeruh suasana', s: 2 },
+          { t: 'Memihak rekan yang memiliki latar belakang sama', s: 1 }
+        ],
+        exp: 'Aspek Sosial Budaya menilai kemampuan menjaga persatuan, empati, dan solusi inklusif.'
+      },
+      {
+        q: 'Anda menemukan rekan kerja sering menyalin dokumen rahasia kantor untuk kepentingan pribadi. Sikap yang paling tepat adalah...',
+        opts: [
+          { t: 'Mengingatkan secara profesional dan melapor ke atasan bila tidak diindahkan', s: 5 },
+          { t: 'Melaporkan langsung kepada atasan tanpa menegur rekan', s: 4 },
+          { t: 'Menegur dengan lembut agar ia tidak mengulanginya lagi', s: 3 },
+          { t: 'Membiarkan saja selama tidak merugikan pekerjaan saya', s: 2 },
+          { t: 'Ikut menyimpan salinan serupa sebagai jaga-jaga', s: 1 }
+        ],
+        exp: 'Profesionalisme dan anti-radikalisme/integritas menuntut keberanian menjaga kerahasiaan instansi.'
+      }
+    ];
+
+    function generateTWK(count = 30) {
+      return pickUniqueQuestions(TWK_BANK, count, 'cpns2027_seen_twk');
+    }
+
+    function generateTIU(count = 35) {
+      const out = [];
+      const usedSignatures = new Set();
+
+      while (out.length < count) {
+        const type = Math.floor(Math.random() * 5);
+        let qObj = null;
+        let sig = '';
+
+        if (type === 0) {
+          const start = 2 + Math.floor(Math.random() * 35);
+          const diff = 2 + Math.floor(Math.random() * 14);
+          const isAsc = Math.random() > 0.3;
+          const step = isAsc ? diff : -diff;
+          const s = [start, start + step, start + step * 2, start + step * 3];
+          const ans = start + step * 4;
+          sig = `deret:${start}:${step}`;
+          qObj = {
+            q: `Tentukan angka selanjutnya dari deret berikut: ${s.join(', ')}, ...`,
+            opts: shuffle([
+              { text: String(ans), score: 5 },
+              { text: String(ans + diff), score: 0 },
+              { text: String(ans - 2), score: 0 },
+              { text: String(ans + 3), score: 0 },
+              { text: String(ans - diff), score: 0 }
+            ]),
+            exp: `Pola deret berubah ${isAsc ? '+' : ''}${step} secara tetap. Jadi ${s[3]} ${isAsc ? '+' : '-'} ${diff} = ${ans}.`
+          };
+        } else if (type === 1) {
+          const harga = (1 + Math.floor(Math.random() * 20)) * 50000;
+          const diskon = [5, 10, 12, 15, 20, 25, 30, 40][Math.floor(Math.random() * 8)];
+          const potongan = (harga * diskon) / 100;
+          const ans = harga - potongan;
+          sig = `diskon:${harga}:${diskon}`;
+          qObj = {
+            q: `Sebuah barang seharga Rp${harga.toLocaleString('id-ID')} mendapat diskon ${diskon}%. Berapakah harga yang harus dibayar?`,
+            opts: shuffle([
+              { text: `Rp${ans.toLocaleString('id-ID')}`, score: 5 },
+              { text: `Rp${(ans + 10000).toLocaleString('id-ID')}`, score: 0 },
+              { text: `Rp${(ans - 10000).toLocaleString('id-ID')}`, score: 0 },
+              { text: `Rp${(harga - 25000).toLocaleString('id-ID')}`, score: 0 },
+              { text: `Rp${(ans + 20000).toLocaleString('id-ID')}`, score: 0 }
+            ]),
+            exp: `Potongan = ${diskon}% × Rp${harga.toLocaleString('id-ID')} = Rp${potongan.toLocaleString('id-ID')}. Harga akhir = Rp${ans.toLocaleString('id-ID')}.`
+          };
+        } else if (type === 2) {
+          const a = 11 + Math.floor(Math.random() * 35);
+          const b = 3 + Math.floor(Math.random() * 12);
+          const c = 5 + Math.floor(Math.random() * 40);
+          const ans = a * b + c;
+          sig = `arit:${a}:${b}:${c}`;
+          qObj = {
+            q: `Hasil dari ${a} × ${b} + ${c} adalah...`,
+            opts: shuffle([
+              { text: String(ans), score: 5 },
+              { text: String(ans + b), score: 0 },
+              { text: String(ans - b), score: 0 },
+              { text: String(a * (b + c)), score: 0 },
+              { text: String(ans + 5), score: 0 }
+            ]),
+            exp: `Dahulukan perkalian: (${a} × ${b}) + ${c} = ${a * b} + ${c} = ${ans}.`
+          };
+        } else if (type === 3) {
+          const liter1 = 2 + Math.floor(Math.random() * 5);
+          const kmPerLiter = 8 + Math.floor(Math.random() * 8);
+          const km1 = liter1 * kmPerLiter;
+          const liter2 = liter1 + 2 + Math.floor(Math.random() * 6);
+          const ans = liter2 * kmPerLiter;
+          sig = `band:${liter1}:${kmPerLiter}:${liter2}`;
+          qObj = {
+            q: `Sebuah mobil membutuhkan ${liter1} liter bensin untuk menempuh jarak ${km1} km. Berapa km jarak yang ditempuh jika tersedia ${liter2} liter bensin?`,
+            opts: shuffle([
+              { text: `${ans} km`, score: 5 },
+              { text: `${ans + kmPerLiter} km`, score: 0 },
+              { text: `${ans - kmPerLiter} km`, score: 0 },
+              { text: `${ans + 12} km`, score: 0 },
+              { text: `${ans - 6} km`, score: 0 }
+            ]),
+            exp: `Konsumsi = ${km1} ÷ ${liter1} = ${kmPerLiter} km/liter. Maka ${liter2} × ${kmPerLiter} = ${ans} km.`
+          };
+        } else {
+          const a = 2 + Math.floor(Math.random() * 8);
+          const x = 3 + Math.floor(Math.random() * 15);
+          const b = 4 + Math.floor(Math.random() * 20);
+          const c = a * x + b;
+          sig = `alj:${a}:${x}:${b}`;
+          qObj = {
+            q: `Jika ${a}x + ${b} = ${c}, maka nilai x adalah...`,
+            opts: shuffle([
+              { text: String(x), score: 5 },
+              { text: String(x + 2), score: 0 },
+              { text: String(x - 1), score: 0 },
+              { text: String(x + 4), score: 0 },
+              { text: String(x + 1), score: 0 }
+            ]),
+            exp: `${a}x = ${c} - ${b} = ${c - b}, sehingga x = ${c - b} ÷ ${a} = ${x}.`
+          };
+        }
+
+        if (!usedSignatures.has(sig)) {
+          usedSignatures.add(sig);
+          out.push(qObj);
+        }
+      }
+
+      return shuffle(out);
+    }
+
+    function generateTKP(count = 45) {
+      return pickUniqueQuestions(TKP_BANK, count, 'cpns2027_seen_tkp');
+    }
+
+    function initExamSession() {
+      examData = {
+        TWK: generateTWK(30),
+        TIU: generateTIU(35),
+        TKP: generateTKP(45)
+      };
+      answers = { TWK: {}, TIU: {}, TKP: {} };
+      flags = { TWK: {}, TIU: {}, TKP: {} };
+      activeSubtest = 'TWK';
+      activeIndex = 0;
+      timerSeconds = 100 * 60;
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = null;
+      timerStarted = false;
+      renderTimer();
+      updateCounters();
+      scheduleSaveProgress();
+    }
+
+    function resetExamSession() {
+      initExamSession();
+      showToast('Paket soal baru telah diacak!', 'success');
+      switchSection('dashboard');
+    }
+
+    // =========================================================
+    // 3. LOGIN & SESSION
+    // =========================================================
+    function openLoginModal() {
+      document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('loginModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('loginInput').focus(), 100);
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.add('hidden');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('loginInput').value.trim();
+      const errBox = document.getElementById('loginError');
+      const allowed = whitelist.some(x => String(x).toLowerCase() === val.toLowerCase());
+      if (!allowed) {
+        errBox.textContent = 'Email atau Nomor HP belum terdaftar. Hubungi Admin untuk aktivasi.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      currentUser = val;
+      saveSessionUser(currentUser);
+      if (window.__cloudSaveSession) window.__cloudSaveSession(currentUser);
+      closeLoginModal();
+      enterApp();
+    });
+
+    function logout() {
+      if (timerInterval) clearInterval(timerInterval);
+      currentUser = null;
+      clearSessionUser();
+      if (window.__cloudClearSession) window.__cloudClearSession();
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('landingView').classList.remove('hidden');
+      showToast('Berhasil keluar dari akun.');
+    }
+
+    function enterApp() {
+      document.getElementById('landingView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+      document.getElementById('sidebarUserLabel').textContent = currentUser;
+      document.getElementById('welcomeUser').textContent = currentUser;
+
+      const isAdmin = ADMIN_IDS.includes(String(currentUser).toLowerCase());
+      document.getElementById('adminNavWrap').classList.toggle('hidden', !isAdmin);
+
+      if (window.__cloudLoadProgress) {
+        window.__cloudLoadProgress(currentUser).then((saved) => {
+          if (saved && saved.examData) {
+            try {
+              examData = JSON.parse(saved.examData);
+              answers = JSON.parse(saved.answers || '{"TWK":{},"TIU":{},"TKP":{}}');
+              flags = JSON.parse(saved.flags || '{"TWK":{},"TIU":{},"TKP":{}}');
+              timerSeconds = typeof saved.timerSeconds === 'number' ? saved.timerSeconds : 100 * 60;
+              activeSubtest = saved.activeSubtest || 'TWK';
+              activeIndex = saved.activeIndex || 0;
+              const hasAnyAnswer =
+                Object.keys(answers.TWK || {}).length > 0 ||
+                Object.keys(answers.TIU || {}).length > 0 ||
+                Object.keys(answers.TKP || {}).length > 0;
+              if (hasAnyAnswer) {
+                startTimer();
+              } else {
+                timerStarted = false;
+                renderTimer();
+              }
+              updateCounters();
+              showToast('Progres ujian sebelumnya berhasil dilanjutkan!', 'success');
+            } catch (e) {
+              initExamSession();
+            }
+          } else {
+            initExamSession();
+          }
+          switchSection('dashboard');
+          renderWhitelistTable();
+        }).catch(() => {
+          initExamSession();
+          switchSection('dashboard');
+          renderWhitelistTable();
+        });
+      } else {
+        initExamSession();
+        switchSection('dashboard');
+        renderWhitelistTable();
+      }
+    }
+
+    // =========================================================
+    // 4. TIMER & NAVIGATION
+    // =========================================================
+    function renderTimer() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('globalTimer').textContent = `${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerStarted = true;
+      renderTimer();
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        if (timerSeconds <= 0) {
+          timerSeconds = 0;
+          renderTimer();
+          finishExam();
+          return;
+        }
+        renderTimer();
+      }, 1000);
+    }
+
+    function switchSection(section) {
+      ['sectionDashboard', 'sectionExam', 'sectionAdmin', 'sectionResult'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-blue-600', 'text-white');
+        btn.classList.add('text-blue-100', 'hover:bg-white/10');
+      });
+
+      if (section === 'dashboard') {
+        document.getElementById('sectionDashboard').classList.remove('hidden');
+        document.getElementById('headerTitle').textContent = 'Dashboard Tryout';
+        document.getElementById('headerSubtitle').textContent = 'Simulasi CAT SKD CPNS 2027';
+        const btn = document.querySelector('[data-nav="dashboard"]');
+        if (btn) btn.classList.add('bg-blue-600', 'text-white');
+      } else if (section === 'exam') {
+        document.getElementById('sectionExam').classList.remove('hidden');
+        document.getElementById('headerTitle').textContent = `Subtes ${activeSubtest}`;
+        document.getElementById('headerSubtitle').textContent = 'Pilih jawaban untuk melihat pembahasan instan';
+        const btn = document.querySelector(`[data-nav="${activeSubtest}"]`);
+        if (btn) btn.classList.add('bg-blue-600', 'text-white');
+      } else if (section === 'admin') {
+        document.getElementById('sectionAdmin').classList.remove('hidden');
+        document.getElementById('headerTitle').textContent = 'Kelola Peserta';
+        document.getElementById('headerSubtitle').textContent = 'Whitelist & Batch Generator';
+        const btn = document.querySelector('[data-nav="admin"]');
+        if (btn) btn.classList.add('bg-blue-600', 'text-white');
+        renderWhitelistTable();
+      } else if (section === 'result') {
+        document.getElementById('sectionResult').classList.remove('hidden');
+        document.getElementById('headerTitle').textContent = 'Hasil Tryout SKD';
+        document.getElementById('headerSubtitle').textContent = 'Evaluasi Skor & Passing Grade';
+      }
+    }
+
+    function openSubtest(sub) {
+      activeSubtest = sub;
+      activeIndex = 0;
+      switchSection('exam');
+      renderQuestion();
+      renderGrids();
+    }
+
+    // =========================================================
+    // 5. EXAM RENDERING & INTERACTIONS
+    // =========================================================
+    function renderQuestion() {
+      const list = examData[activeSubtest];
+      if (!list || !list.length) return;
+      const item = list[activeIndex];
+      const chosen = answers[activeSubtest][activeIndex];
+      const isFlagged = !!flags[activeSubtest][activeIndex];
+
+      document.getElementById('examSubtestBadge').textContent = activeSubtest;
+      document.getElementById('examQuestionCounter').textContent = `Soal ${activeIndex + 1} / ${list.length}`;
+      document.getElementById('desktopGridCounter').textContent = `${activeIndex + 1}/${list.length}`;
+      document.getElementById('drawerSubtestLabel').textContent = `${activeSubtest} • ${activeIndex + 1}/${list.length}`;
+      document.getElementById('questionText').textContent = item.q;
+
+      const flagBtn = document.getElementById('flagBtn');
+      flagBtn.className = isFlagged
+        ? 'px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-100 text-amber-800 text-xs font-bold transition flex items-center gap-1.5'
+        : 'px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:border-amber-300 transition flex items-center gap-1.5';
+
+      const optWrap = document.getElementById('optionsContainer');
+      optWrap.innerHTML = '';
+      const labels = ['A', 'B', 'C', 'D', 'E'];
+      const isAnswered = chosen !== undefined;
+
+      item.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.disabled = isAnswered;
+        let cls = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border text-sm transition flex items-start gap-3 ';
+        if (!isAnswered) {
+          cls += 'border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 cursor-pointer';
+        } else if (idx === chosen) {
+          cls += opt.score === 5
+            ? 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold animate-pop'
+            : 'border-rose-400 bg-rose-50 text-rose-900 font-semibold animate-shake';
+        } else if (opt.score === 5) {
+          cls += 'border-emerald-400 bg-emerald-50/60 text-emerald-900';
+        } else {
+          cls += 'border-slate-100 bg-slate-50 text-slate-400';
+        }
+        btn.className = cls;
+        btn.onclick = () => selectAnswer(idx);
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 ${
+            !isAnswered ? 'bg-slate-100 text-slate-700' : opt.score === 5 ? 'bg-emerald-600 text-white' : idx === chosen ? 'bg-rose-500 text-white' : 'bg-slate-200 text-slate-500'
+          }">${labels[idx]}</span>
+          <span class="flex-1 pt-0.5">${opt.text}</span>
+          ${isAnswered ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/80">+${opt.score}</span>` : ''}
+        `;
+        optWrap.appendChild(btn);
+      });
+
+      const expBox = document.getElementById('explanationBox');
+      if (isAnswered) {
+        const pickedScore = item.opts[chosen].score;
+        expBox.classList.remove('hidden');
+        expBox.className = `rounded-2xl p-4 sm:p-5 border text-sm leading-relaxed animate-fade-up ${
+          pickedScore === 5 ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'
+        }`;
+        expBox.innerHTML = `
+          <div class="font-bold mb-1">${pickedScore === 5 ? 'Jawaban Tepat! (+5 Poin)' : `Skor Anda: +${pickedScore} Poin`}</div>
+          <p class="text-xs sm:text-sm opacity-90">${item.exp}</p>
+        `;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      document.getElementById('prevBtn').disabled = activeIndex === 0;
+      document.getElementById('prevBtn').classList.toggle('opacity-40', activeIndex === 0);
+      document.getElementById('nextBtn').textContent = activeIndex === list.length - 1 ? 'Ke Subtes Berikutnya' : 'Selanjutnya →';
+    }
+
+    function renderGrids() {
+      const list = examData[activeSubtest];
+      const targets = [document.getElementById('questionGrid'), document.getElementById('mobileQuestionGrid')];
+      targets.forEach((grid) => {
+        if (!grid) return;
+        grid.innerHTML = '';
+        list.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          const isCurrent = idx === activeIndex;
+          const chosenIdx = answers[activeSubtest][idx];
+          const isAnswered = chosenIdx !== undefined;
+          const isCorrect = isAnswered && item.opts[chosenIdx]?.score === 5;
+          const isFlagged = !!flags[activeSubtest][idx];
+          let cls = 'box-border w-full aspect-square rounded-xl text-sm font-semibold tabular-nums transition-all flex items-center justify-center ';
+          if (isFlagged) cls += 'bg-amber-400 text-slate-900 ';
+          else if (isAnswered) cls += isCorrect ? 'bg-emerald-500 text-white ' : 'bg-rose-500 text-white ';
+          else cls += 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 ';
+          if (isCurrent) cls += 'ring-2 ring-blue-600 ring-offset-2 relative z-10 ';
+          btn.className = cls;
+          btn.textContent = idx + 1;
+          btn.onclick = () => {
+            activeIndex = idx;
+            renderQuestion();
+            renderGrids();
+            closeNumberDrawer();
+          };
+          grid.appendChild(btn);
+        });
+      });
+    }
+
+    function prevQuestion() {
+      if (activeIndex > 0) {
+        activeIndex--;
+        renderQuestion();
+        renderGrids();
+      }
+    }
+
+    function nextQuestion() {
+      const list = examData[activeSubtest];
+      if (activeIndex < list.length - 1) {
+        activeIndex++;
+        renderQuestion();
+        renderGrids();
+      } else {
+        const order = ['TWK', 'TIU', 'TKP'];
+        const nextSub = order[(order.indexOf(activeSubtest) + 1) % order.length];
+        openSubtest(nextSub);
+      }
+    }
+
+    function selectAnswer(idx) {
+      if (answers[activeSubtest][activeIndex] !== undefined) return;
+      if (!timerStarted) startTimer();
+      answers[activeSubtest][activeIndex] = idx;
+      const score = examData[activeSubtest][activeIndex].opts[idx].score;
+      if (score === 5) showToast('Mantap! +5 Poin', 'success');
+      updateCounters();
+      renderQuestion();
+      renderGrids();
+      scheduleSaveProgress();
+    }
+
+    function toggleFlag() {
+      flags[activeSubtest][activeIndex] = !flags[activeSubtest][activeIndex];
+      renderQuestion();
+      renderGrids();
+      scheduleSaveProgress();
+    }
+
+    window.openNumberDrawer = function () {
+      renderGrids();
+      document.getElementById('numberDrawer').classList.remove('hidden');
+    };
+
+    window.closeNumberDrawer = function () {
+      const drawer =
+        document.getElementById('numberDrawer') ||
+        document.getElementById('mobileNumberDrawer') ||
+        document.getElementById('mobileQuestionGrid')?.closest('.fixed');
+      if (drawer) drawer.classList.add('hidden');
+    };
+
+    // =========================================================
+    // 6. SCORING & COUNTERS
+    // =========================================================
+    function calcSubtestScore(sub) {
+      let score = 0;
+      const ansMap = answers[sub];
+      for (const idx in ansMap) {
+        score += examData[sub][idx].opts[ansMap[idx]].score;
+      }
+      return score;
+    }
+
+    function updateCounters() {
+      const cTWK = Object.keys(answers.TWK).length;
+      const cTIU = Object.keys(answers.TIU).length;
+      const cTKP = Object.keys(answers.TKP).length;
+      document.getElementById('navCountTWK').textContent = `${cTWK}/30`;
+      document.getElementById('navCountTIU').textContent = `${cTIU}/35`;
+      document.getElementById('navCountTKP').textContent = `${cTKP}/45`;
+      document.getElementById('kpiAnswered').textContent = `${cTWK + cTIU + cTKP}/110`;
+      document.getElementById('kpiTWK').textContent = calcSubtestScore('TWK');
+      document.getElementById('kpiTIU').textContent = calcSubtestScore('TIU');
+      document.getElementById('kpiTKP').textContent = calcSubtestScore('TKP');
+    }
+
+    function finishExam() {
+      if (timerInterval) clearInterval(timerInterval);
+      const sTWK = calcSubtestScore('TWK');
+      const sTIU = calcSubtestScore('TIU');
+      const sTKP = calcSubtestScore('TKP');
+      const total = sTWK + sTIU + sTKP;
+
+      const passTWK = sTWK >= 65;
+      const passTIU = sTIU >= 80;
+      const passTKP = sTKP >= 166;
+      const allPass = passTWK && passTIU && passTKP;
+
+      document.getElementById('resTWK').textContent = sTWK;
+      document.getElementById('resTIU').textContent = sTIU;
+      document.getElementById('resTKP').textContent = sTKP;
+      document.getElementById('resTotal').textContent = total;
+
+      document.getElementById('resTWKBadge').innerHTML = passTWK ? '<span class="text-emerald-600">LULUS PG</span>' : '<span class="text-rose-600">Belum Memenuhi</span>';
+      document.getElementById('resTIUBadge').innerHTML = passTIU ? '<span class="text-emerald-600">LULUS PG</span>' : '<span class="text-rose-600">Belum Memenuhi</span>';
+      document.getElementById('resTKPBadge').innerHTML = passTKP ? '<span class="text-emerald-600">LULUS PG</span>' : '<span class="text-rose-600">Belum Memenuhi</span>';
+
+      const icon = document.getElementById('resultIcon');
+      icon.className = `w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-3xl ${
+        allPass ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'
+      }`;
+      icon.innerHTML = allPass ? '<i class="fa-solid fa-trophy"></i>' : '<i class="fa-solid fa-chart-line"></i>';
+      document.getElementById('resultHeading').textContent = allPass ? 'Selamat! Anda Memenuhi Passing Grade' : 'Tetap Semangat, Terus Berlatih!';
+
+      switchSection('result');
+    }
+
+    // =========================================================
+    // 7. ADMIN WHITELIST ACTIONS
+    // =========================================================
+    function renderWhitelistTable() {
+      const tbody = document.getElementById('whitelistTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      whitelist.forEach((id, idx) => {
+        const isAdmin = ADMIN_IDS.includes(String(id).toLowerCase());
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="px-4 py-3 font-semibold text-slate-800">${id}</td>
+          <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isAdmin ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'}">${isAdmin ? 'Admin' : 'Peserta'}</span></td>
+          <td class="px-4 py-3 text-right">
+            ${isAdmin ? '<span class="text-slate-300">-</span>' : `<button onclick="removeWhitelist(${idx})" class="text-rose-600 hover:underline font-semibold">Hapus</button>`}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function addWhitelistManual(e) {
+      e.preventDefault();
+      const input = document.getElementById('adminInputId');
+      const val = input.value.trim();
+      if (!val) return;
+      if (whitelist.some(x => String(x).toLowerCase() === val.toLowerCase())) {
+        showToast('ID peserta sudah terdaftar.', 'error');
+        return;
+      }
+      whitelist.push(val);
+      saveWhitelist();
+      renderWhitelistTable();
+      input.value = '';
+      showToast('Peserta berhasil ditambahkan!', 'success');
+    }
+
+    function removeWhitelist(idx) {
+      whitelist.splice(idx, 1);
+      saveWhitelist();
+      renderWhitelistTable();
+      showToast('Peserta dihapus.');
+    }
+
+    function generateBatchUsers(n) {
+      for (let i = 0; i < n; i++) {
+        const num = '08' + Math.floor(1000000000 + Math.random() * 8999999999);
+        whitelist.push(num);
+      }
+      saveWhitelist();
+      renderWhitelistTable();
+      showToast(`${n} nomor peserta baru berhasil dibuat!`, 'success');
+    }
+
+    function copyWhitelist() {
+      const text = whitelist.join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Daftar peserta disalin ke clipboard!', 'success');
+    }
+
+    // Auto-login langsung jika sesi lokal/hash masih tersimpan
+    if (currentUser) {
+      enterApp();
+    }
+
+    // =========================================================
+    // 8. HERO SLIDESHOW (2 SLIDES)
+    // =========================================================
+    let currentHeroSlide = 0;
+    function setHeroSlide(idx) {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.hero-dot');
+      if (!slides.length) return;
+      currentHeroSlide = idx % slides.length;
+      slides.forEach((s, i) => {
+        s.classList.toggle('opacity-100', i === currentHeroSlide);
+        s.classList.toggle('opacity-0', i !== currentHeroSlide);
+        s.classList.toggle('pointer-events-none', i !== currentHeroSlide);
+      });
+      dots.forEach((d, i) => {
+        d.className = i === currentHeroSlide
+          ? 'hero-dot w-6 h-1.5 rounded-full bg-white transition-all'
+          : 'hero-dot w-1.5 h-1.5 rounded-full bg-white/50 hover:bg-white transition-all';
+      });
+    }
+    setInterval(() => setHeroSlide(currentHeroSlide + 1), 4500);
+  </script>
+
+  <!-- CLOUD SYNC (FIREBASE FIRESTORE) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = '3c012628ba986af22b0ad7bd2eab6751-kelas-cpns-2027.html-446';
+    const setSyncBadge = (status) => {
+      if (typeof window.updateSyncBadge === 'function') window.updateSyncBadge(status);
+    };
+
+    async function initCloudSync() {
+      try {
+        const firebaseConfig = {
+          apiKey: "AIzaSyA2hsbtWzAfVAQ-fLDucZ2FtX8RTvFegOU",
+          authDomain: "cpns2027-a15c3.firebaseapp.com",
+          projectId: "cpns2027-a15c3",
+          storageBucket: "cpns2027-a15c3.firebasestorage.app",
+          messagingSenderId: "620509403857",
+          appId: "1:620509403857:web:2bf4925a1d10927fca83f0"
+        };
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const user = auth.currentUser;
+        if (!user) return;
+
+        setSyncBadge('online');
+
+        // 1. SINKRONISASI SESI LOGIN DI FIREBASE
+        const sessionRef = doc(db, 'artifacts', appId, 'users', user.uid, 'cpns_session', 'main');
+
+        window.__cloudSaveSession = async (participantId) => {
+          try {
+            await setDoc(sessionRef, { user: participantId, updatedAt: Date.now() });
+          } catch (err) {
+            console.warn('Gagal simpan sesi ke Firebase:', err);
+          }
+        };
+
+        window.__cloudClearSession = async () => {
+          try {
+            await setDoc(sessionRef, { user: null, updatedAt: Date.now() });
+          } catch (err) {
+            console.warn('Gagal hapus sesi di Firebase:', err);
+          }
+        };
+
+        // 2. SINKRONISASI WHITELIST (TANPA AUTO-LOGOUT)
+        const whitelistRef = doc(db, 'artifacts', appId, 'public', 'data', 'cpns_whitelist', 'main');
+
+        onSnapshot(
+          whitelistRef,
+          (snap) => {
+            if (snap.exists() && Array.isArray(snap.data().items)) {
+              whitelist = snap.data().items;
+              try { localStorage.setItem('cpns2027_whitelist', JSON.stringify(whitelist)); } catch (e) {}
+              if (typeof renderWhitelistTable === 'function') renderWhitelistTable();
+            } else {
+              setDoc(whitelistRef, { items: whitelist }).catch(() => {});
+            }
+          },
+          (err) => {
+            console.warn('Whitelist sync error:', err);
+          }
+        );
+
+        window.__cloudSaveWhitelist = async (list) => {
+          if (!auth.currentUser) return;
+          try {
+            setSyncBadge('saving');
+            await setDoc(whitelistRef, { items: list, updatedAt: Date.now() });
+            setSyncBadge('online');
+          } catch (err) {
+            console.warn('Gagal simpan whitelist:', err);
+            setSyncBadge('local');
+          }
+        };
+
+        // 3. SINKRONISASI PROGRES UJIAN
+        const safeKey = (id) => encodeURIComponent(String(id).toLowerCase());
+
+        window.__cloudSaveProgress = async (participantId, payload) => {
+          if (!auth.currentUser || !participantId) return;
+          try {
+            const progRef = doc(db, 'artifacts', appId, 'users', auth.currentUser.uid, 'cpns_progress', safeKey(participantId));
+            await setDoc(progRef, payload);
+            setSyncBadge('online');
+          } catch (err) {
+            console.warn('Gagal simpan progres:', err);
+            setSyncBadge('local');
+          }
+        };
+
+        window.__cloudLoadProgress = async (participantId) => {
+          if (!auth.currentUser || !participantId) return null;
+          try {
+            const progRef = doc(db, 'artifacts', appId, 'users', auth.currentUser.uid, 'cpns_progress', safeKey(participantId));
+            const snap = await getDoc(progRef);
+            return snap.exists() ? snap.data() : null;
+          } catch (err) {
+            console.warn('Gagal muat progres:', err);
+            return null;
+          }
+        };
+
+        // Pulihkan sesi dari Firebase jika penyimpanan lokal ter-reset setelah refresh
+        try {
+          const sessSnap = await getDoc(sessionRef);
+          if (sessSnap.exists() && sessSnap.data().user && !currentUser) {
+            currentUser = sessSnap.data().user;
+            saveSessionUser(currentUser);
+            enterApp();
+          }
+        } catch (err) {
+          console.warn('Gagal cek sesi Firebase:', err);
+        }
+      } catch (err) {
+        console.warn('Cloud sync tidak aktif, beralih ke mode lokal:', err);
+        setSyncBadge('local');
+      }
+    }
+
+    initCloudSync();
+  </script>
+</body>
+</html>
